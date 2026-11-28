@@ -14,19 +14,21 @@ const systems = [
 ---
 <section class="relative overflow-hidden">
   <div class="pointer-events-none absolute left-1/2 top-0 -z-10 h-[32rem] w-[60rem] -translate-x-1/2 rounded-full bg-amber-200/30 dark:bg-amber-500/10 blur-3xl" aria-hidden="true"></div>
-  <div class="max-w-5xl mx-auto px-6 pt-14 pb-16 md:pt-28 md:pb-20 text-center">
+  <div class="max-w-6xl mx-auto px-6 pt-12 pb-16 md:pt-20 md:pb-20 grid md:grid-cols-[1fr_auto] md:items-center gap-10 lg:gap-16 text-center md:text-left">
+  <div>
   <p class="inline-flex items-center gap-2 text-stone-700 dark:text-stone-300 mb-8 border border-stone-300 dark:border-stone-700 rounded-full px-3 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap bg-stone-50/70 dark:bg-stone-900/70">
     <span class="inline-block w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
     Open to remote full-stack roles and contract work
   </p>
-  <img src="/images/devien-george.jpg" alt="Devien George" width="96" height="96" class="mx-auto mb-5 h-20 w-20 sm:h-24 sm:w-24 rounded-full object-cover ring-1 ring-stone-300 dark:ring-stone-700" fetchpriority="high" />
-  <p class="text-sm text-stone-500 dark:text-stone-400 mb-6"><span class="block sm:inline font-medium text-stone-900 dark:text-stone-100">Devien George<span class="hidden sm:inline"> —</span></span> Full-Stack Software Engineer · Cairo, Egypt (EET)</p>
-  <h1 class="text-[2.6rem] sm:text-6xl lg:text-7xl font-serif text-stone-900 dark:text-stone-100 leading-[1.05] mb-8 text-balance">
-    <span class="block">I build and scale</span>
-    <span class="block"><span class="italic text-amber-700 dark:text-amber-500">production</span> web platforms.</span>
+  <div class="flex items-center justify-center md:justify-start gap-3 mb-6">
+    <img src="/images/devien-george.jpg" alt="" width="48" height="48" class="md:hidden h-12 w-12 rounded-full object-cover ring-1 ring-stone-300 dark:ring-stone-700" />
+    <p class="text-sm text-stone-500 dark:text-stone-400 text-left"><span class="block font-medium text-stone-900 dark:text-stone-100">Devien George</span>Full-Stack Software Engineer<span class="hidden sm:inline"> · Cairo, Egypt (EET)</span></p>
+  </div>
+  <h1 class="text-[2.6rem] sm:text-6xl font-serif text-stone-900 dark:text-stone-100 leading-[1.05] mb-8 text-balance">
+    I build and scale <span class="italic text-amber-700 dark:text-amber-500">production</span> web platforms.
   </h1>
-  <p class="text-base md:text-xl text-stone-600 dark:text-stone-400 leading-relaxed mb-10 max-w-2xl mx-auto">4+ years building production systems: a church platform serving 24 churches and 1,000+ users, university exam scheduling, and a live luxury booking platform I lead.</p>
-    <div class="flex flex-wrap items-center gap-4 justify-center">
+  <p class="text-base md:text-lg text-stone-600 dark:text-stone-400 leading-relaxed mb-10 max-w-xl mx-auto md:mx-0">4+ years building production systems: a church platform serving 24 churches and 1,000+ users, university exam scheduling, and a live luxury booking platform I lead.</p>
+    <div class="flex flex-wrap items-center gap-4 justify-center md:justify-start">
     <a
       href="mailto:deviengeorge99@gmail.com?subject=Opportunity"
       class="inline-flex items-center gap-2 text-sm font-medium text-stone-50 dark:text-stone-900 bg-stone-900 dark:bg-stone-100 border border-stone-900 dark:border-stone-100 px-5 py-2.5 hover:bg-stone-700 dark:hover:bg-stone-300 transition-colors"
@@ -57,5 +59,9 @@ const systems = [
       </ul>
     </details>
   </div>
+  </div>
+  <figure class="hidden md:block">
+    <img src="/images/devien-george.jpg" alt="Devien George" width="480" height="480" fetchpriority="high" class="w-64 lg:w-80 aspect-[4/5] object-cover object-top rounded-2xl ring-1 ring-stone-200 dark:ring-stone-800 shadow-xl shadow-stone-900/10" />
+  </figure>
   </div>
 </section>
