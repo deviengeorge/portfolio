@@ -20,17 +20,26 @@
   --color-stone-950: #0c0a09;
 
   --color-accent: #b45309;
+  /* color rhythm: deep band regions + warm paper tint */
+  --color-band: #1f3a2f;
+  --color-band-ink: #f3ede2;
+  --color-band-muted: #b9c4b8;
+  --color-band-accent: #f0b35a;
+  --color-band-line: #2f5143;
+  --color-paper: #f5eee3;
   --color-accent-light: #d97706;
 }
 
 html {
   scroll-behavior: smooth;
+  /* fluid type: every rem scales; 16px on phones, ~18.5px at 1440, caps at 19px */
+  font-size: clamp(16px, 0.85rem + 0.35vw, 19px);
 }
 
 body {
   font-family: var(--font-sans);
   color: var(--color-stone-800);
-  background-color: var(--color-stone-50);
+  background-color: #fbf8f3;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

@@ -13,6 +13,17 @@ const experience = [
     ],
   },
   {
+    period: '2023 – Present',
+    role: 'Full-Stack Developer & Architect',
+    company: 'Regional Church System',
+    type: 'Independent, Unpaid',
+    bullets: [
+      'Built and run a multi-tenant Arabic RTL platform used by 24 churches with 1,000+ users (about 20 active daily): Laravel 13, Filament 5, MySQL.',
+      'Families, visits, confession booking, QR attendance, per-church roles, and passkey / authenticator 2FA; Meilisearch search.',
+      '2,100+ commits, ~77 tables, ~1,750 automated tests (Pest, Larastan). Built alone, alongside my CS degree.',
+    ],
+  },
+  {
     period: '2021 – 2025',
     role: 'Technical Instructor',
     company: 'Konecta, AMIT Learning, Senior Steps, ITI and others',
@@ -22,6 +33,18 @@ const experience = [
       'Designed a 7-week internship curriculum and taught it in two cycles (40+ students) to build production-style microservices.',
       'Konecta cycle 1: Node.js, microservices, and distributed-data fundamentals from Designing Data-Intensive Applications (replication, partitioning, transactions, consistency). Cycle 2: Java and .NET.',
       'Supervised and evaluated 30+ student projects.',
+    ],
+  },
+  {
+    period: 'Jun 2022 – May 2023',
+    role: 'Frontend Engineer',
+    company: 'Stallion AI (Project Gemini)',
+    type: 'Full-Time, Remote',
+    bullets: [
+      'Built the company\'s entire website in Vue 3 on my own, then migrated it to Nuxt 3 for server-side rendering and SEO.',
+      'Improved performance by 35% with image lazy loading and route-based code splitting.',
+      'Coordinated with backend engineers on API design and integrated REST APIs across modules.',
+      'The company closed in May 2023 and the project stopped.',
     ],
   },
   {
@@ -35,23 +58,11 @@ const experience = [
       'Resolved 100+ critical UI/UX bugs across 60+ pages, cutting customer-reported issues by 30%.',
     ],
   },
-  {
-    period: 'Jun 2022 – May 2023',
-    role: 'Frontend Engineer',
-    company: 'Stallion AI (Project Gemini)',
-    type: 'Full-Time, Remote',
-    bullets: [
-      'Built the company\'s entire website in Vue 3 on my own, then migrated it to Nuxt 3 for server-side rendering and SEO.',
-      'Improved performance by 35% with image lazy loading and route-based code splitting.',
-      'Coordinated with backend engineers on API design and integrated REST APIs across modules.',
-    ],
-  },
 ];
 ---
 
-<section id="experience" class="max-w-6xl mx-auto px-6 py-20 md:py-28">
-  <p class="text-sm uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-3">Career</p>
-  <h2 class="text-3xl md:text-4xl font-serif text-stone-900 dark:text-stone-100 mb-12">Experience</h2>
+<section id="experience" class="max-w-6xl mx-auto px-6 py-14 md:py-20">
+  <h2 class="text-3xl md:text-4xl font-serif text-stone-900 dark:text-stone-100 mb-8">Experience</h2>
 
   <div class="space-y-0 divide-y divide-stone-200 dark:divide-stone-800 border-t border-stone-200 dark:border-stone-800">
     {experience.map(({ period, role, company, type, bullets }) => (
@@ -64,7 +75,7 @@ const experience = [
           <p class="text-sm text-stone-600 dark:text-stone-400">
             {company} <span class="text-stone-400 dark:text-stone-500">· {type}</span>
           </p>
-          <ul class="mt-3 space-y-1.5 text-sm text-stone-600 dark:text-stone-400 leading-relaxed list-disc pl-5">
+          <ul class="mt-3 max-w-[72ch] space-y-1.5 text-[0.95rem] text-stone-600 dark:text-stone-400 leading-relaxed list-disc pl-5">
             {bullets.map((b) => <li>{b}</li>)}
           </ul>
         </div>

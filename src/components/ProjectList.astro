@@ -24,7 +24,7 @@ const projects = [
   {
     title: 'Taswib (تصويب)',
     description: 'Press one key to fix text typed in the wrong Arabic or English layout. Open source (MIT), auto-updating, with an Egyptian Arabic interface.',
-    tech: 'C#, .NET 8, Velopack, GitHub Actions',
+    tech: 'C#, .NET 10, Avalonia, Velopack, GitHub Actions',
     slug: 'taswib',
     logo: '/projects/logos/taswib.png',
   },
@@ -35,19 +35,11 @@ const projects = [
     slug: 'sshm',
     logo: '/projects/logos/sshm.png',
   },
-  {
-    title: 'Hessah System',
-    description: 'Experimental SaaS for private tutors in Egypt (never launched): attendance, payments, and exam performance in one dashboard, with reports for parents. Built to test the idea.',
-    tech: 'Laravel, FilamentPHP, Livewire, Tailwind CSS',
-    slug: 'hessah-system',
-    logo: '/projects/logos/hessah.png',
-  },
 ];
 ---
 
-<section id="work" class="max-w-6xl mx-auto px-6 py-20 md:py-28">
-  <p class="text-sm uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-3">Selected Work</p>
-  <h2 class="text-3xl md:text-4xl font-serif text-stone-900 dark:text-stone-100 mb-12">Projects</h2>
+<section id="work" class="max-w-6xl mx-auto px-6 py-14 md:py-20">
+  <h2 class="text-3xl md:text-4xl font-serif text-stone-900 dark:text-stone-100 mb-8">Projects</h2>
 
   <div class="divide-y divide-stone-200 dark:divide-stone-800 border-t border-stone-200 dark:border-stone-800">
     {projects.map(({ title, description, tech, slug, logo }) => (

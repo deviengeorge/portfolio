@@ -7,10 +7,9 @@ const links = [
 ];
 ---
 
-<section id="contact" class="max-w-6xl mx-auto px-6 py-20 md:py-28">
-  <p class="text-sm uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-3">Let's Connect</p>
-  <h2 class="text-3xl md:text-4xl font-serif text-stone-900 dark:text-stone-100 mb-4">Get in Touch</h2>
-  <p class="text-stone-600 dark:text-stone-400 mb-10 max-w-lg">
+<section id="contact" class="max-w-6xl mx-auto px-6 py-14 md:py-20">
+  <h2 class="text-3xl md:text-4xl font-serif text-band-ink mb-4">Get in Touch</h2>
+  <p class="text-band-muted mb-10 max-w-lg">
     Available for full-stack engineering roles, contract work, and technical consulting. Based in Cairo, Egypt — open to remote positions worldwide.
   </p>
 
@@ -20,7 +19,7 @@ const links = [
         href={href}
         target={href.startsWith('mailto') ? undefined : '_blank'}
         rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-        class="flex items-center gap-3 text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-colors group"
+        class="flex items-center gap-3 text-band-ink/85 hover:text-band-accent transition-colors group"
       >
         <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
@@ -30,8 +29,8 @@ const links = [
     ))}
   </div>
 
-  <div class="mt-10 inline-flex items-center gap-2 text-sm text-green-700 dark:text-green-400">
-    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+  <div class="mt-10 inline-flex items-center gap-2 text-sm text-band-accent">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
     Available for new projects
   </div>
 </section>

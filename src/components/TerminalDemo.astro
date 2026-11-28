@@ -1,0 +1,61 @@
+---
+// Asciinema-style terminal replay. Lines render as static HTML (readable without JS,
+// shown in full for prefers-reduced-motion); the script types them out once in view.
+// ponytail: hand-written frames, not a real .cast file; swap to asciinema-player if a real recording is ever needed.
+type Line = { cmd?: string; out?: string; tone?: 'dim' | 'accent' | 'ok' | 'err'; wait?: number };
+interface Props { title: string; lines: Line[]; caption?: string }
+const { title, lines, caption } = Astro.props;
+const tone = {
+  dim: 'text-stone-500',
+  accent: 'text-amber-400 font-bold',
+  ok: 'text-emerald-400',
+  err: 'text-red-400',
+};
+---
+<figure class="not-prose my-8" data-term>
+  <div class="rounded-lg overflow-hidden border border-stone-800 bg-[#141210] shadow-lg">
+    <div class="flex items-center gap-2 px-4 py-2.5 bg-stone-900 border-b border-stone-800">
+      <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span>
+      <span class="w-3 h-3 rounded-full bg-[#febc2e]"></span>
+      <span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
+      <span class="ml-3 text-xs text-stone-400 font-mono truncate">{title}</span>
+      <button type="button" data-replay class="ml-auto text-xs text-stone-400 hover:text-stone-100 font-mono" aria-label="Replay terminal session">↻ replay</button>
+    </div>
+    <pre class="m-0 p-4 sm:p-5 text-[0.8rem] sm:text-sm leading-relaxed font-mono text-stone-200 overflow-x-auto min-h-[20rem]" aria-label={`Terminal session: ${title}`}>{lines.map((l) => (
+      <div data-line data-wait={l.wait ?? (l.cmd ? 500 : 250)}>{l.cmd !== undefined
+        ? <><span class="text-emerald-400">❯ </span><span data-cmd>{l.cmd}</span></>
+        : <span class={l.tone ? tone[l.tone] : ''}>{l.out || ' '}</span>}</div>
+    ))}<span data-cursor class="inline-block w-2 h-4 align-middle bg-stone-300 animate-pulse"></span></pre>
+  </div>
+  {caption && <figcaption class="mt-2 text-sm text-stone-500 dark:text-stone-400">{caption}</figcaption>}
+</figure>
+
+<script>
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-term]').forEach((term) => {
+    if (still) return;
+    const lines = [...term.querySelectorAll<HTMLElement>('[data-line]')];
+    const cmds = lines.map((l) => l.querySelector<HTMLElement>('[data-cmd]'));
+    const full = cmds.map((c) => c?.textContent ?? '');
+    let run = 0;
+
+    async function play() {
+      const id = ++run;
+      lines.forEach((l, i) => { l.hidden = true; if (cmds[i]) cmds[i]!.textContent = ''; });
+      for (const [i, line] of lines.entries()) {
+        if (id !== run) return;
+        await sleep(Number(line.dataset.wait));
+        line.hidden = false;
+        const c = cmds[i];
+        if (c) for (const ch of full[i]) { if (id !== run) return; c.textContent += ch; await sleep(45); }
+      }
+    }
+
+    new IntersectionObserver((entries, obs) => {
+      if (entries[0].isIntersecting) { obs.disconnect(); play(); }
+    }, { threshold: 0.4 }).observe(term);
+    term.querySelector('[data-replay]')!.addEventListener('click', play);
+  });
+</script>

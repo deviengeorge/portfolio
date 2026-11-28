@@ -6,11 +6,12 @@ interface Props {
 }
 
 const { title, description, audience } = Astro.props;
-const accentColor = audience === 'students' ? '#10b981' : '#3b82f6';
+// Students: deep green; developers: the portfolio's amber. Light/dark pairs.
+const [accentLight, accentDark] = audience === 'students' ? ['#047857', '#34d399'] : ['#b45309', '#f59e0b'];
 ---
 
 <!doctype html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,294 +30,151 @@ const accentColor = audience === 'students' ? '#10b981' : '#3b82f6';
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <style is:global define:vars={{ accent: accentColor }}>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
+    <style is:global define:vars={{ accentLight, accentDark }}>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
 
       :root {
-        --accent: var(--accent);
-        --bg-primary: #0a0a0f;
-        --bg-secondary: #12121a;
-        --bg-card: #1a1a25;
-        --text-primary: #f0f0f5;
-        --text-secondary: #9ca3af;
-        --text-muted: #6b7280;
-        --border: #2a2a35;
-        --whatsapp: #25d366;
+        color-scheme: light dark;
+        --accent: var(--accentLight);
+        --bg-primary: #faf7f2;
+        --bg-secondary: #f3eee6;
+        --bg-card: #fffdf9;
+        --text-primary: #1c1917;
+        --text-secondary: #57534e;
+        --text-muted: #78716c;
+        --border: #e7e1d8;
+        --whatsapp: #1f9d55;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --accent: var(--accentDark);
+          --bg-primary: #14110f;
+          --bg-secondary: #1c1917;
+          --bg-card: #1c1917;
+          --text-primary: #f5f5f4;
+          --text-secondary: #a8a29e;
+          --text-muted: #8a837d;
+          --border: #2e2a27;
+          --whatsapp: #25d366;
+        }
       }
 
-      html {
-        scroll-behavior: smooth;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-      }
+      html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
 
       body {
-        font-family: 'Cairo', sans-serif;
-        background-color: var(--bg-primary);
+        font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+        background: var(--bg-primary);
         color: var(--text-primary);
-        line-height: 1.8;
+        line-height: 1.85;
         overflow-x: hidden;
       }
 
-      /* Dot grid background */
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
-        background-size: 32px 32px;
-        opacity: 0.4;
-        pointer-events: none;
-        z-index: 0;
+      /* Top bar: ties the page back to the portfolio */
+      .brand-bar {
+        max-width: 720px; margin: 0 auto; padding: 1.25rem 1.5rem 0;
+        display: flex; justify-content: space-between; align-items: center;
+        font-size: 0.9rem; color: var(--text-muted);
       }
+      .brand-bar a { color: var(--text-primary); text-decoration: none; font-family: 'Amiri', serif; font-size: 1.25rem; }
+      .brand-bar a:hover { color: var(--accent); }
 
-      /* Glow effect behind hero */
+      /* Soft warm wash behind the hero instead of a neon glow */
       .hero-glow {
-        position: absolute;
-        top: -120px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 600px;
-        height: 400px;
-        background: radial-gradient(ellipse, var(--accent), transparent 70%);
-        opacity: 0.08;
-        pointer-events: none;
-        z-index: 0;
+        position: absolute; inset: -2rem 0 auto; height: 22rem;
+        background: radial-gradient(60% 70% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent);
+        pointer-events: none; z-index: -1;
       }
 
-      /* Sections */
-      section {
-        position: relative;
-        z-index: 1;
-      }
+      section { position: relative; z-index: 1; }
+      .container { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
 
-      .container {
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 0 1.5rem;
-      }
+      h1, h2 { font-family: 'Amiri', 'IBM Plex Sans Arabic', serif; font-weight: 700; }
+      h1 { font-size: clamp(2.3rem, 7vw, 3.6rem); line-height: 1.35; text-wrap: balance; }
+      h2 { font-size: clamp(1.7rem, 4.5vw, 2.2rem); line-height: 1.4; }
+      h3 { font-size: 1.05rem; font-weight: 600; }
 
-      /* Typography */
-      h1 {
-        font-size: clamp(2rem, 6vw, 3.2rem);
-        font-weight: 900;
-        line-height: 1.3;
-        letter-spacing: -0.02em;
-      }
+      .accent { color: var(--accent); }
+      .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; direction: ltr; unicode-bidi: isolate; }
 
-      h2 {
-        font-size: clamp(1.5rem, 4vw, 2rem);
-        font-weight: 800;
-        line-height: 1.4;
-      }
-
-      h3 {
-        font-size: 1.1rem;
-        font-weight: 700;
-      }
-
-      .accent {
-        color: var(--accent);
-      }
-
-      .mono {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.85em;
-        direction: ltr;
-        unicode-bidi: isolate;
-      }
-
-      /* Cards */
       .card {
         background: var(--bg-card);
         border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 1.5rem;
+        border-radius: 6px;
+        padding: 1.4rem 1.5rem;
         transition: border-color 0.2s ease;
       }
+      .card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
 
-      .card:hover {
-        border-color: var(--accent);
-      }
-
-      /* WhatsApp CTA */
       .cta-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75rem;
-        background: var(--whatsapp);
-        color: #fff;
-        font-family: 'Cairo', sans-serif;
-        font-size: 1.1rem;
-        font-weight: 700;
-        padding: 1rem 2rem;
-        border-radius: 60px;
-        border: none;
-        cursor: pointer;
-        text-decoration: none;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-        box-shadow: 0 4px 24px rgba(37, 211, 102, 0.25);
+        display: inline-flex; align-items: center; gap: 0.7rem;
+        background: var(--whatsapp); color: #fff;
+        font-family: inherit; font-size: 1.05rem; font-weight: 600;
+        padding: 0.85rem 1.6rem; border-radius: 8px; border: none;
+        text-decoration: none; cursor: pointer;
+        transition: filter 0.15s ease;
       }
+      .cta-btn:hover { filter: brightness(1.08); }
+      .cta-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .cta-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
 
-      .cta-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 32px rgba(37, 211, 102, 0.35);
-      }
-
-      .cta-btn:active {
-        transform: translateY(0);
-      }
-
-      .cta-btn svg {
-        width: 24px;
-        height: 24px;
-        flex-shrink: 0;
-      }
-
-      /* Sticky bottom CTA */
       .sticky-cta {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 100;
-        padding: 1rem 1.5rem;
-        background: linear-gradient(to top, var(--bg-primary) 60%, transparent);
-        display: flex;
-        justify-content: center;
-        pointer-events: none;
+        position: fixed; inset: auto 0 0; z-index: 100;
+        padding: 1.25rem 1.5rem 1rem;
+        background: linear-gradient(to top, var(--bg-primary) 65%, transparent);
+        display: flex; justify-content: center; pointer-events: none;
       }
+      .sticky-cta .cta-btn { pointer-events: auto; width: 100%; max-width: 400px; justify-content: center; }
 
-      .sticky-cta .cta-btn {
-        pointer-events: auto;
-        width: 100%;
-        max-width: 400px;
-        justify-content: center;
-      }
-
-      /* Badge */
       .badge {
-        display: inline-block;
-        font-size: 0.8rem;
-        font-weight: 600;
-        padding: 0.3rem 0.8rem;
-        border-radius: 20px;
-        background: color-mix(in srgb, var(--accent) 15%, transparent);
+        display: inline-block; font-size: 0.85rem; font-weight: 600;
+        padding: 0.2rem 0.75rem; border-radius: 999px;
         color: var(--accent);
-        border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       }
 
-      /* Steps */
       .step-number {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background: var(--accent);
-        color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 800;
-        font-size: 0.9rem;
-        flex-shrink: 0;
+        width: 2.4rem; height: 2.4rem; border-radius: 50%;
+        border: 1px solid var(--accent); color: var(--accent);
+        display: flex; align-items: center; justify-content: center;
+        font-family: 'Amiri', serif; font-weight: 700; font-size: 1.2rem; flex-shrink: 0;
       }
 
-      /* Stats */
-      .stat-value {
-        font-size: 2rem;
-        font-weight: 900;
-        color: var(--accent);
-        line-height: 1;
-      }
+      .stat-value { font-family: 'Amiri', serif; font-size: 2.8rem; font-weight: 700; color: var(--accent); line-height: 1; }
 
-      /* Spacing utilities */
-      .section-gap {
-        padding: 4rem 0;
-      }
+      .section-gap { padding: 3.5rem 0; }
+      .section-gap + .section-gap { border-top: 1px solid var(--border); }
 
-      /* Separator */
-      .sep {
-        width: 60px;
-        height: 3px;
-        background: var(--accent);
-        border-radius: 2px;
-        margin: 1.5rem 0;
-      }
+      .sep { width: 2.5rem; height: 2px; background: var(--accent); margin: 1rem 0 1.25rem; }
 
-      /* Price highlight */
-      .price {
-        font-size: 2.5rem;
-        font-weight: 900;
-        color: var(--text-primary);
-      }
+      .price { font-family: 'Amiri', serif; font-size: 3rem; font-weight: 700; color: var(--text-primary); }
+      .price-currency { font-size: 1.1rem; color: var(--text-secondary); }
 
-      .price-currency {
-        font-size: 1.2rem;
-        color: var(--text-secondary);
-      }
+      .testimonial { border-right: 2px solid var(--accent); padding-right: 1.25rem; color: var(--text-secondary); }
 
-      /* Testimonial */
-      .testimonial {
-        border-right: 3px solid var(--accent);
-        padding-right: 1.5rem;
-        font-style: italic;
-        color: var(--text-secondary);
-      }
+      .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+      @media (min-width: 540px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 
-      /* Grid */
-      .grid-2 {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1rem;
-      }
+      main { padding-bottom: 100px; }
 
-      @media (min-width: 540px) {
-        .grid-2 {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-
-      /* Bottom padding for sticky CTA */
-      main {
-        padding-bottom: 100px;
-      }
-
-      /* Animations */
-      @keyframes fade-up {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .animate-in {
-        animation: fade-up 0.6s ease forwards;
-        opacity: 0;
-      }
-
-      .delay-1 { animation-delay: 0.1s; }
-      .delay-2 { animation-delay: 0.2s; }
-      .delay-3 { animation-delay: 0.3s; }
-      .delay-4 { animation-delay: 0.4s; }
-      .delay-5 { animation-delay: 0.5s; }
+      @keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+      .animate-in { animation: fade-up 0.5s ease both; }
+      .delay-1 { animation-delay: 0.08s; } .delay-2 { animation-delay: 0.16s; }
+      .delay-3 { animation-delay: 0.24s; } .delay-4 { animation-delay: 0.32s; } .delay-5 { animation-delay: 0.4s; }
+      @media (prefers-reduced-motion: reduce) { .animate-in { animation: none; } html { scroll-behavior: auto; } }
     </style>
   </head>
   <body>
+    <header class="brand-bar">
+      <a href="/">Devien George</a>
+      <span>{audience === 'students' ? 'دروس لطلاب الجامعات' : 'Mentoring للمطورين'}</span>
+    </header>
     <main>
       <slot />
     </main>
