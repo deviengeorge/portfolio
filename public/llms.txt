@@ -41,7 +41,7 @@ Experimental SaaS for private tutors (attendance, payments, exam analytics, pare
 Open-source Windows tray app that fixes text typed in the wrong keyboard layout (Arabic and English) with one key. C#, .NET 10 (Avalonia), Velopack auto-update. MIT licensed.
 
 ### wallpick (2026) — https://github.com/deviengeorge/wallpick
-Open-source full screen wallpaper carousel for Linux with scroll, search and light/dark tabs. QML (Quickshell) and Bash. MIT licensed.
+Open-source full screen wallpaper carousel for Linux (QML/Quickshell, Bash) and Windows 10/11 (C#, WinUI 3) with scroll, search and light/dark tabs. MIT licensed.
 
 ### sshm (2026) — https://github.com/deviengeorge/sshm
 Open-source Bash CLI for SSH with Bitwarden-stored credentials, tunnel presets, and multi-tunnel support.
