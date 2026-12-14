@@ -2,7 +2,7 @@
 import LandingLayout from '../layouts/LandingLayout.astro';
 
 const wa = (msg: string) => `https://wa.me/201281089983?text=${encodeURIComponent(msg)}`;
-const book = wa('مرحبا، أنا طالب وأبغى أحجز جلسة التشخيص المجانية (20 دقيقة). المادة: ');
+const book = wa('هلا، أبغى أجرب الـ20 دقيقة المجانية. المادة: ');
 
 const subjects = [
   { code: 'CS1', name: 'Introduction to Programming', topics: 'Variables · Conditions · Loops · Functions · Arrays' },
@@ -14,71 +14,86 @@ const subjects = [
 ];
 
 const plans = [
-  { name: 'جلسة واحدة', hours: 1, price: 20, note: 'لسؤال أو موضوع محدد' },
-  { name: 'باقة 4 ساعات', hours: 4, price: 76, note: 'قبل الاختبار' },
-  { name: 'باقة 8 ساعات', hours: 8, price: 144, note: 'متابعة المادة', best: true },
-  { name: 'باقة 12 ساعة', hours: 12, price: 204, note: 'ترم كامل أو مادتين' },
+  { name: 'جلسة واحدة', hours: 1, price: 20, note: 'عندك موضوع واحد معلّقك' },
+  { name: 'باقة 4 ساعات', hours: 4, price: 76, note: 'الميد قرّب' },
+  { name: 'باقة 8 ساعات', hours: 8, price: 144, note: 'تمشي مع المادة أول بأول', best: true },
+  { name: 'باقة 12 ساعة', hours: 12, price: 204, note: 'ترم كامل، أو مادتين' },
+];
+
+const stuck = [
+  'السلايدات 80 صفحة، والاختبار بعد يومين.',
+  'الكود يطلع error، وما تدري من وين.',
+  'تشوف الشرح وتفهم، وأول ما تكتب لحالك تعلق.',
 ];
 
 const steps = [
-  { t: 'راسلني على WhatsApp', d: 'اكتب اسم المادة، وأرسل الـ syllabus أو السلايدات لو عندك.' },
-  { t: 'تشخيص مجاني 20 دقيقة', d: 'نحدد وين الفجوة بالضبط، ونحط خطة مذاكرة تناسب مواعيدك.' },
-  { t: 'جلسات أونلاين فردية', d: 'أشرح بالعربي، وأنت تكتب الكود بيدك. ما تطلع من الجلسة وأنت بس متفرج.' },
+  { t: 'أرسل لي المادة', d: 'صورة من السلايد أو من الخطأ تكفي.' },
+  { t: '20 دقيقة ببلاش', d: 'نشوف وين المشكلة. وإذا حسيت إني ما أفيدك، عادي، ما عليك شي.' },
+  { t: 'نبدأ الجلسات', d: 'أشرح شوي وأنت تكتب أكثر، وتطلع وعندك كود اشتغل بيدك.' },
 ];
 
 const faq = [
-  { q: 'تحل الواجب أو الاختبار بدالي؟', a: 'لا. أشرح الفكرة وأراجع معك وأمرّنك على أسئلة مشابهة. الواجبات والاختبارات المقيّمة تحلها أنت.' },
-  { q: 'ومشروع التخرج؟', a: 'Mentoring و code review فقط: نخطط ونراجع ونفهم الأخطاء. التنفيذ عليك.' },
-  { q: 'بأي لغة الشرح؟', a: 'الشرح بالعربي، والمصطلحات والكود بالإنجليزي مثل ما تجيك في الجامعة والاختبار.' },
-  { q: 'مادتي برمز مختلف، تنفع؟', a: 'أرسل وصف المادة أو الـ syllabus، وأقول لك بوضوح هل أغطيها قبل ما تدفع.' },
+  { q: 'تحل الواجب بدالي؟', a: 'لا. أفهّمك الفكرة ونحل مثال يشبهه، وواجبك أنت اللي تسلمه. كذا تعرف تجاوب في الاختبار.' },
+  { q: 'ومشروع التخرج؟', a: 'أساعدك تخطط وأراجع كودك وأقول لك وين الغلط. الكتابة عليك.' },
+  { q: 'الشرح عربي ولا إنجليزي؟', a: 'عربي. المصطلحات والكود نخليها إنجليزي، لأنها كذا بتجيك في الاختبار.' },
+  { q: 'مادتي اسمها غير، تنفع؟', a: 'أرسل لي وصف المادة، وأقول لك بصراحة إذا أقدر أفيدك قبل ما تدفع.' },
 ];
 ---
 
 <LandingLayout
-  title="مدرس برمجة للجامعة بالعربي — تشخيص مجاني 20 دقيقة | Devien George"
-  description="دروس فردية أونلاين لطلاب CS و IT و Software Engineering: Programming, Java, OOP, SQL, Data Structures, Algorithms. من $17 للساعة."
+  title="مدرس برمجة لطلاب الجامعة بالعربي — أول 20 دقيقة مجانًا | Devien George"
+  description="علقت في البرمجة؟ جلسات أونلاين بالعربي لطلاب CS و IT: Java و OOP و SQL و Data Structures و Algorithms. أول 20 دقيقة مجانًا."
   audience="students"
-  stickyText="احجز تشخيص مجاني — 20 دقيقة"
+  stickyText="جرّب 20 دقيقة مجانًا"
 >
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1 class="animate-in delay-1">الدكتور يشرح بالإنجليزي<br /><span class="mark">وأنت تايه؟</span></h1>
+        <h1 class="animate-in delay-1">الكويز قرّب،<br /><span class="mark">والكود ما يشتغل؟</span></h1>
         <p class="lead">
-          أشرح لطلاب CS و IT و Software Engineering مادة البرمجة بالعربي، <strong>وتكتب الكود بنفسك.</strong>
-          جلسات فردية أونلاين مع Senior Software Engineer.
+          أنا ديفين، مهندس برمجيات. نقعد سوا أونلاين، نفتح كودك أنت، ونشوف وين علقت.
+          الشرح بالعربي، <strong>والكيبورد عندك.</strong>
         </p>
         <div class="actions">
-          <a class="cta-btn" href={book} data-lead="hero" target="_blank" rel="noopener">احجز تشخيصك المجاني</a>
-          <a class="ghost" href="#pricing">شوف الأسعار</a>
+          <a class="cta-btn" href={book} data-lead="hero" target="_blank" rel="noopener">جرّب 20 دقيقة مجانًا</a>
+          <a class="ghost" href="#pricing">كم السعر؟</a>
         </div>
-        <p class="proof"><span dir="ltr">300+</span> طالب · <span dir="ltr">4+</span> سنين تدريس · من <span dir="ltr">$17</span> للساعة</p>
+        <p class="proof">لطلاب CS و IT وهندسة البرمجيات · درّست أكثر من <span dir="ltr">300</span> طالب</p>
       </div>
 
       <figure class="editor" aria-label="مثال من طريقة الشرح">
         <figcaption><span></span><span></span><span></span><em>Recursion.java</em></figcaption>
         <pre dir="ltr"><code><b>int</b> factorial(<b>int</b> n) {'{'}
   <b>if</b> (n &lt;= 1) <b>return</b> 1;
-<i dir="rtl">// هنا نوقف. بدونها تلف للأبد</i>
+<i dir="rtl">// وصلنا 1؟ خلاص وقّف</i>
   <b>return</b> n * factorial(n - 1);
-<i dir="rtl">// نحل مسألة أصغر، ثم نضرب</i>
+<i dir="rtl">// لا؟ صغّر المسألة ونادِ نفسك</i>
 {'}'}</code></pre>
-        <p class="sticky-note">“Base case” = متى نوقف. بس.</p>
+        <p class="sticky-note">“Base case” يعني: متى توقف. بس كذا.</p>
       </figure>
+    </div>
+  </section>
+
+  <section class="block tint">
+    <div class="wrap">
+      <h2>صار لك كذا؟</h2>
+      <ul class="stuck">
+        {stuck.map((t) => <li>{t}</li>)}
+      </ul>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap">
-      <h2>المواد اللي أدرّسها</h2>
+      <h2>وش المادة اللي معلّقتك؟</h2>
       <ul class="subjects">
         {subjects.map((s) => (
           <li>
-            <a href={wa(`مرحبا، أحتاج مساعدة في مادة ${s.name}`)} data-lead={s.code} target="_blank" rel="noopener">
+            <a href={wa(`هلا، محتاج مساعدة في ${s.name}`)} data-lead={s.code} target="_blank" rel="noopener">
               <span class="mono code">{s.code}</span>
               <h3 dir="ltr">{s.name}</h3>
               <p dir="ltr">{s.topics}</p>
-              <span class="ask">اسأل عن المادة</span>
+              <span class="ask">اسألني عنها</span>
             </a>
           </li>
         ))}
@@ -86,9 +101,9 @@ const faq = [
     </div>
   </section>
 
-  <section class="block tint">
+  <section class="block">
     <div class="wrap">
-      <h2>كيف نشتغل؟</h2>
+      <h2>ثلاث خطوات، أولها ببلاش</h2>
       <ol class="steps">
         {steps.map((s, i) => (
           <li><span class="num">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>
@@ -99,18 +114,18 @@ const faq = [
 
   <section class="block" id="pricing">
     <div class="wrap">
-      <h2>الأسعار</h2>
-      <p class="sub">التشخيص (20 دقيقة) مجاني. بعدها اختر اللي يناسبك.</p>
+      <h2>كم تدفع؟</h2>
+      <p class="sub">أول 20 دقيقة مجانًا. بعدها على قد حاجتك.</p>
       <div class="plans">
         {plans.map((p) => (
           <article class:list={['plan', { best: p.best }]}>
-            {p.best && <span class="flag">الأنسب لمتابعة المادة</span>}
+            {p.best && <span class="flag">لو المادة ثقيلة عليك</span>}
             <h3>{p.name}</h3>
             <p class="amount" dir="ltr">${p.price}</p>
             <p class="per"><span dir="ltr">${p.price / p.hours}</span> للساعة</p>
             <p class="note">{p.note}</p>
             {p.hours > 1 && <p class="save">توفّر <span dir="ltr">${p.hours * 20 - p.price}</span></p>}
-            <a href={wa(`مرحبا، مهتم بـ${p.name} ($${p.price})`)} data-lead={`plan-${p.hours}h`} target="_blank" rel="noopener">احجز</a>
+            <a href={wa(`هلا، أبغى ${p.name} ($${p.price})`)} data-lead={`plan-${p.hours}h`} target="_blank" rel="noopener">احجز</a>
           </article>
         ))}
       </div>
@@ -120,10 +135,10 @@ const faq = [
   <section class="block tint">
     <div class="wrap about">
       <div>
-        <h2>مين بيشرح لك؟</h2>
+        <h2>مين أنا؟</h2>
         <p>
-          أنا <strong>Devien George</strong>، مهندس برمجيات أبني أنظمة حقيقية، ودرّست أكثر من 300 طالب.
-          أشرح لك المادة، وأوريك كيف تُستخدم في الشغل الفعلي.
+          أنا <strong>Devien George</strong>. أشتغل مهندس برمجيات كل يوم، وأدرّس من أكثر من 4 سنين.
+          اللي أشرحه لك هو نفس اللي أكتبه في شغلي، بس نبدأ من مكانك أنت، مو من أول صفحة في الكتاب.
         </p>
         <ul class="orgs" dir="ltr">
           {['AMIT Learning', 'ITI', 'Konecta', 'StemEC', 'RiskRice', 'Senior Steps'].map((n) => <li>{n}</li>)}
@@ -139,9 +154,9 @@ const faq = [
 
   <section class="block final">
     <div class="wrap">
-      <h2>الاختبار ما ينتظر.</h2>
-      <p class="sub">ابدأ بـ20 دقيقة مجانية، واعرف بالضبط وش ناقصك.</p>
-      <a class="cta-btn" href={book} data-lead="final" target="_blank" rel="noopener">راسلني على WhatsApp</a>
+      <h2>لا تستنى ليلة الاختبار</h2>
+      <p class="sub">أرسل لي المادة اليوم. أول 20 دقيقة عليّ.</p>
+      <a class="cta-btn" href={book} data-lead="final" target="_blank" rel="noopener">كلمني واتساب</a>
     </div>
   </section>
   <script>
@@ -215,6 +230,9 @@ const faq = [
     .steps { grid-template-columns: repeat(3, 1fr); }
   }
 
+  .stuck { list-style: none; margin-top: 2rem; font: 700 clamp(1.4rem, 3.4vw, 2rem)/1.7 'Amiri', serif; }
+  .stuck li { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+  .about, .stuck { text-wrap: pretty; }
   .num { display: block; font: 700 4rem/1 'Amiri', serif; color: var(--accent); margin-bottom: 0.5rem; }
   .steps li { border-top: 2px solid var(--border); padding-top: 1.25rem; }
   .steps p { color: var(--text-secondary); margin-top: 0.35rem; }
