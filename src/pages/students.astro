@@ -28,7 +28,7 @@ const stuck = [
 
 const steps = [
   { t: 'أرسل لي المادة', d: 'صورة من السلايد أو من الخطأ تكفي.' },
-  { t: '20 دقيقة ببلاش', d: 'نشوف وين المشكلة. وإذا حسيت إني ما أفيدك، عادي، ما عليك شي.' },
+  { t: '20 دقيقة تشخيص مجاني', d: 'مو حصة شرح: نشوف وين المشكلة وأقول لك وش تحتاج. وإذا ما ناسبك، ما عليك شي.' },
   { t: 'نبدأ الجلسات', d: 'أشرح شوي وأنت تكتب أكثر، وتطلع وعندك كود اشتغل بيدك.' },
 ];
 
@@ -41,10 +41,10 @@ const faq = [
 ---
 
 <LandingLayout
-  title="مدرس برمجة لطلاب الجامعة بالعربي — أول 20 دقيقة مجانًا | Devien George"
-  description="علقت في البرمجة؟ جلسات أونلاين بالعربي لطلاب CS و IT: Java و OOP و SQL و Data Structures و Algorithms. أول 20 دقيقة مجانًا."
+  title="مدرس برمجة لطلاب الجامعة بالعربي — تشخيص مجاني 20 دقيقة | Devien George"
+  description="علقت في البرمجة؟ جلسات أونلاين بالعربي لطلاب CS و IT: Java و OOP و SQL و Data Structures و Algorithms. تشخيص مجاني 20 دقيقة."
   audience="students"
-  stickyText="جرّب 20 دقيقة مجانًا"
+  stickyText="تشخيص مجاني على واتساب"
 >
   <section class="hero">
     <div class="wrap hero-grid">
@@ -55,7 +55,7 @@ const faq = [
           الشرح بالعربي، <strong>والكيبورد عندك.</strong>
         </p>
         <div class="actions">
-          <a class="cta-btn" href={book} data-lead="hero" target="_blank" rel="noopener">جرّب 20 دقيقة مجانًا</a>
+          <a class="cta-btn" href={book} data-lead="hero" target="_blank" rel="noopener">احجز تشخيص مجاني على واتساب</a>
           <a class="ghost" href="#pricing">كم السعر؟</a>
         </div>
         <p class="proof">لطلاب CS و IT وهندسة البرمجيات · درّست أكثر من <span dir="ltr">300</span> طالب</p>
@@ -113,9 +113,9 @@ const faq = [
   </section>
 
   <section class="block" id="pricing">
-    <div class="wrap">
+    <div class="wrap pricing">
       <h2>كم تدفع؟</h2>
-      <p class="sub">أول 20 دقيقة مجانًا. بعدها على قد حاجتك.</p>
+      <p class="sub">أول 20 دقيقة تشخيص مجاني، مو حصة كاملة. بعدها على قد حاجتك.</p>
       <div class="plans">
         {plans.map((p) => (
           <article class:list={['plan', { best: p.best }]}>
@@ -125,7 +125,7 @@ const faq = [
             <p class="per"><span dir="ltr">${p.price / p.hours}</span> للساعة</p>
             <p class="note">{p.note}</p>
             {p.hours > 1 && <p class="save">توفّر <span dir="ltr">${p.hours * 20 - p.price}</span></p>}
-            <a href={wa(`هلا، أبغى ${p.name} ($${p.price})`)} data-lead={`plan-${p.hours}h`} target="_blank" rel="noopener">احجز</a>
+            <a href={wa(`هلا، أبغى ${p.name} ($${p.price})`)} data-lead={`plan-${p.hours}h`} target="_blank" rel="noopener">احجز بواتساب</a>
           </article>
         ))}
       </div>
@@ -155,8 +155,8 @@ const faq = [
   <section class="block final">
     <div class="wrap">
       <h2>لا تستنى ليلة الاختبار</h2>
-      <p class="sub">أرسل لي المادة اليوم. أول 20 دقيقة عليّ.</p>
-      <a class="cta-btn" href={book} data-lead="final" target="_blank" rel="noopener">كلمني واتساب</a>
+      <p class="sub">أرسل لي المادة اليوم. تشخيص 20 دقيقة عليّ.</p>
+      <a class="cta-btn" href={book} data-lead="final" target="_blank" rel="noopener">احجز التشخيص على واتساب</a>
     </div>
   </section>
   <script>
@@ -238,7 +238,7 @@ const faq = [
   .steps p { color: var(--text-secondary); margin-top: 0.35rem; }
 
   .plans { display: grid; gap: 1rem; margin-top: 3rem; }
-  @media (min-width: 600px) { .plans { grid-template-columns: repeat(2, 1fr); } }
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 940px) { .plans { grid-template-columns: repeat(4, 1fr); } }
   .plan { position: relative; display: flex; flex-direction: column; text-align: center; padding: 2.25rem 1.25rem 1.25rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; }
   .plan.best { background: var(--band); color: var(--band-ink); border-color: var(--band); }
@@ -251,6 +251,14 @@ const faq = [
   .best .note, .best .save { color: var(--band-muted); }
   .plan a { margin-top: auto; display: block; padding: 0.7rem; border: 2px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 700; text-decoration: none; }
   .note + a, .save + a { margin-top: auto; }
+  @media (max-width: 599px) {
+    .wrap.pricing { padding: 0 0.75rem; }
+    .plans { gap: 1.5rem 0.6rem; }
+    .plan { padding: 1.5rem 0.6rem 0.6rem; }
+    .amount { font-size: 2.75rem; }
+    .flag { font-size: 0.7rem; padding: 0.1rem 0.4rem; }
+    .plan a { font-size: 0.95rem; padding: 0.5rem 0.25rem; }
+  }
   .save, .plan .note:last-of-type { margin-bottom: 1.25rem; }
   .plan a:hover { background: var(--accent); color: var(--bg-primary); }
   .plan.best a { background: var(--cta); border-color: var(--cta); color: var(--cta-ink); }
