@@ -1,238 +1,231 @@
 ---
 import LandingLayout from '../layouts/LandingLayout.astro';
+
+const wa = (msg: string) => `https://wa.me/201281089983?text=${encodeURIComponent(msg)}`;
+const book = wa('مرحبا، أنا طالب وأبغى أحجز جلسة التشخيص المجانية (20 دقيقة). المادة: ');
+
+const subjects = [
+  { code: 'CS1', name: 'Introduction to Programming', topics: 'Variables · Conditions · Loops · Functions · Arrays' },
+  { code: 'JAVA', name: 'Java Programming', topics: 'Syntax · Collections · Exceptions · Files' },
+  { code: 'OOP', name: 'Object-Oriented Programming', topics: 'Classes · Inheritance · Polymorphism · Interfaces' },
+  { code: 'SQL', name: 'SQL and Databases', topics: 'ERD · JOINs · Subqueries · Normalization' },
+  { code: 'DS', name: 'Data Structures', topics: 'Linked Lists · Stacks · Queues · Trees · Graphs' },
+  { code: 'ALGO', name: 'Algorithms', topics: 'Sorting · Searching · Big O · Recursion · DP' },
+];
+
+const plans = [
+  { name: 'جلسة واحدة', hours: 1, price: 20, note: 'لسؤال أو موضوع محدد' },
+  { name: 'باقة 4 ساعات', hours: 4, price: 76, note: 'قبل الاختبار' },
+  { name: 'باقة 8 ساعات', hours: 8, price: 144, note: 'متابعة المادة', best: true },
+  { name: 'باقة 12 ساعة', hours: 12, price: 204, note: 'ترم كامل أو مادتين' },
+];
+
+const steps = [
+  { t: 'راسلني على WhatsApp', d: 'اكتب اسم المادة، وأرسل الـ syllabus أو السلايدات لو عندك.' },
+  { t: 'تشخيص مجاني 20 دقيقة', d: 'نحدد وين الفجوة بالضبط، ونحط خطة مذاكرة تناسب مواعيدك.' },
+  { t: 'جلسات أونلاين فردية', d: 'أشرح بالعربي، وأنت تكتب الكود بيدك. ما تطلع من الجلسة وأنت بس متفرج.' },
+];
+
+const faq = [
+  { q: 'تحل الواجب أو الاختبار بدالي؟', a: 'لا. أشرح الفكرة وأراجع معك وأمرّنك على أسئلة مشابهة. الواجبات والاختبارات المقيّمة تحلها أنت.' },
+  { q: 'ومشروع التخرج؟', a: 'Mentoring و code review فقط: نخطط ونراجع ونفهم الأخطاء. التنفيذ عليك.' },
+  { q: 'بأي لغة الشرح؟', a: 'الشرح بالعربي، والمصطلحات والكود بالإنجليزي مثل ما تجيك في الجامعة والاختبار.' },
+  { q: 'مادتي برمز مختلف، تنفع؟', a: 'أرسل وصف المادة أو الـ syllabus، وأقول لك بوضوح هل أغطيها قبل ما تدفع.' },
+];
 ---
 
 <LandingLayout
-  title="تعلم البرمجة بالعربي — أول session مجانية | Devien George"
-  description="دروس خصوصية في هندسة البرمجيات بالعربي — Data Structures, OOP, SQL, Web Development. أول ساعة مجانية بدون التزام."
+  title="مدرس برمجة للجامعة بالعربي — تشخيص مجاني 20 دقيقة | Devien George"
+  description="دروس فردية أونلاين لطلاب CS و IT و Software Engineering: Programming, Java, OOP, SQL, Data Structures, Algorithms. من $17 للساعة."
   audience="students"
+  stickyText="احجز تشخيص مجاني — 20 دقيقة"
 >
-  <!-- Hero -->
-  <section class="section-gap" style="padding-top: 3rem;">
-    <div class="hero-glow"></div>
-    <div class="container">
-      <div class="animate-in">
-        <span class="badge">لطلاب الجامعات</span>
-      </div>
-
-      <h1 class="animate-in delay-1" style="margin-top: 1.5rem;">
-        الدكتور بيشرح بالإنجليزي
-        <br />
-        <span class="accent">وإنت تايه؟</span>
-      </h1>
-
-      <p style="font-size: 1.15rem; color: var(--text-secondary); margin-top: 1.25rem; max-width: 560px;" class="animate-in delay-2">
-        هشرحلك البرمجة بالعربي — من Data Structures للـ OOP للـ Web Development.
-        أول session ساعة كاملة مجانية. لو استفدت، كمّل. لو لأ، مفيش التزام.
-      </p>
-
-      <div style="margin-top: 2rem;" class="animate-in delay-3">
-        <a
-          href="https://wa.me/201281089983?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%B7%D8%A7%D9%84%D8%A8%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D8%B9%D9%84%D9%85"
-          class="cta-btn"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px;">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
-          كلمني على WhatsApp
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stats -->
-  <section class="section-gap">
-    <div class="container">
-      <div class="grid-2" style="gap: 1.5rem;">
-        <div class="card" style="text-align: center;">
-          <div class="stat-value">+300</div>
-          <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.95rem;">طالب اتعلموا معايا</p>
-        </div>
-        <div class="card" style="text-align: center;">
-          <div class="stat-value">+4</div>
-          <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.95rem;">سنين خبرة تدريس</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Topics -->
-  <section class="section-gap">
-    <div class="container">
-      <h2>بدرّس إيه؟</h2>
-      <div class="sep"></div>
-
-      <div class="grid-2" style="margin-top: 1.5rem;">
-        <div class="card">
-          <h3>
-            <span class="mono" style="color: var(--accent);">{'{'}</span>
-            Data Structures
-          </h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
-            Linked Lists, Trees, Graphs, Stacks, Queues — بأمثلة عملية وحل مسائل
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>
-            <span class="mono" style="color: var(--accent);">{'{'}</span>
-            Algorithms
-          </h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
-            Sorting, Searching, Big O, Dynamic Programming — شرح بالعربي بدون تعقيد
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>
-            <span class="mono" style="color: var(--accent);">{'{'}</span>
-            OOP & Design Patterns
-          </h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
-            Inheritance, Polymorphism, SOLID — هتفهمها مرة واحدة وللأبد
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>
-            <span class="mono" style="color: var(--accent);">{'{'}</span>
-            SQL & Databases
-          </h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
-            JOINs, Subqueries, Indexing, Normalization — من الصفر للـ advanced
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>
-            <span class="mono" style="color: var(--accent);">{'{'}</span>
-            Web Development
-          </h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
-            HTML, CSS, JavaScript, React — ابني أول موقع حقيقي
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>
-            <span class="mono" style="color: var(--accent);">{'{'}</span>
-            Graduation Projects
-          </h3>
-          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
-            هساعدك تخطط وتنفذ مشروع التخرج — من الفكرة للـ deployment
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="section-gap">
-    <div class="container">
-      <h2>إزاي بنشتغل؟</h2>
-      <div class="sep"></div>
-
-      <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem;">
-        <div style="display: flex; gap: 1rem; align-items: flex-start;">
-          <div class="step-number">١</div>
-          <div>
-            <h3>كلمني على WhatsApp</h3>
-            <p style="color: var(--text-secondary); font-size: 0.9rem;">قولي إنت بتدرس إيه ومحتاج مساعدة في إيه</p>
-          </div>
-        </div>
-
-        <div style="display: flex; gap: 1rem; align-items: flex-start;">
-          <div class="step-number">٢</div>
-          <div>
-            <h3>أول session ساعة مجانية</h3>
-            <p style="color: var(--text-secondary); font-size: 0.9rem;">نشتغل على مشكلتك الحقيقية — مش شرح نظري. هتخرج بحاجة تستخدمها فورًا</p>
-          </div>
-        </div>
-
-        <div style="display: flex; gap: 1rem; align-items: flex-start;">
-          <div class="step-number">٣</div>
-          <div>
-            <h3>لو استفدت — كمّل</h3>
-            <p style="color: var(--text-secondary); font-size: 0.9rem;">$25 في الساعة، ادفع session بـ session. مفيش عقود أو التزام</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing -->
-  <section class="section-gap">
-    <div class="container">
-      <div class="card" style="text-align: center; padding: 2.5rem 1.5rem;">
-        <p style="color: var(--text-secondary); font-size: 0.9rem;">سعر الساعة</p>
-        <div style="margin-top: 0.5rem;">
-          <span class="price">$25</span>
-          <span class="price-currency"> / ساعة</span>
-        </div>
-        <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; align-items: center;">
-          <p style="color: var(--text-secondary); font-size: 0.9rem;">
-            <span class="accent">✓</span> أول session مجانية
-          </p>
-          <p style="color: var(--text-secondary); font-size: 0.9rem;">
-            <span class="accent">✓</span> ادفع session بـ session
-          </p>
-          <p style="color: var(--text-secondary); font-size: 0.9rem;">
-            <span class="accent">✓</span> باقة 4 sessions بـ $90 (وفّر $10)
-          </p>
-          <p style="color: var(--text-secondary); font-size: 0.9rem;">
-            <span class="accent">✓</span> الدفع عن طريق Wise أو تحويل بنكي
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonial / Trust -->
-  <section class="section-gap">
-    <div class="container">
-      <h2>مين أنا؟</h2>
-      <div class="sep"></div>
-
-      <div style="margin-top: 1.5rem;">
-        <p style="color: var(--text-secondary); font-size: 1rem; line-height: 2;">
-          أنا <strong style="color: var(--text-primary);">Devien George</strong> — مهندس برمجيات بخبرة +4 سنين في بناء أنظمة حقيقية.
-          درّست +300 طالب في أماكن زي AMIT Learning و ITI.
-          مش بشرح نظري — بشرح من واقع الشغل الحقيقي.
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow animate-in">لطلاب CS · IT · Software Engineering</p>
+        <h1 class="animate-in delay-1">الدكتور يشرح بالإنجليزي<br /><span class="mark">وأنت تايه؟</span></h1>
+        <p class="lead animate-in delay-2">
+          أشرح لك مادة البرمجة بالعربي، <strong>وتكتب الكود بنفسك.</strong>
+          جلسات فردية أونلاين مع Senior Software Engineer.
         </p>
+        <div class="actions animate-in delay-3">
+          <a class="cta-btn" href={book} data-lead="hero" target="_blank" rel="noopener">احجز تشخيصك المجاني</a>
+          <a class="ghost" href="#pricing">شوف الأسعار</a>
+        </div>
+        <ul class="proof animate-in delay-4">
+          <li><b dir="ltr">300+</b> طالب</li>
+          <li><b dir="ltr">4+</b> سنين تدريس</li>
+          <li><b dir="ltr">$20</b> للساعة</li>
+        </ul>
       </div>
 
-      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem;">
-        {['AMIT Learning', 'ITI', 'Konecta', 'StemEC', 'RiskRice', 'Senior Steps'].map(name => (
-          <span style="font-size: 0.8rem; padding: 0.3rem 0.8rem; border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);">
-            {name}
-          </span>
+      <figure class="editor animate-in delay-3" aria-label="مثال من طريقة الشرح">
+        <figcaption><span></span><span></span><span></span><em>Recursion.java</em></figcaption>
+        <pre dir="ltr"><code><b>int</b> factorial(<b>int</b> n) {'{'}
+  <b>if</b> (n &lt;= 1) <b>return</b> 1;
+<i dir="rtl">// هنا نوقف. بدونها تلف للأبد</i>
+  <b>return</b> n * factorial(n - 1);
+<i dir="rtl">// نحل مسألة أصغر، ثم نضرب</i>
+{'}'}</code></pre>
+        <p class="sticky-note">“Base case” = متى نوقف. بس.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>المواد اللي أدرّسها</h2>
+      <ul class="subjects">
+        {subjects.map((s) => (
+          <li>
+            <a href={wa(`مرحبا، أحتاج مساعدة في مادة ${s.name}`)} data-lead={s.code} target="_blank" rel="noopener">
+              <span class="mono code">{s.code}</span>
+              <h3 dir="ltr">{s.name}</h3>
+              <p dir="ltr">{s.topics}</p>
+              <span class="ask">اسأل عن المادة ←</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block tint">
+    <div class="wrap">
+      <h2>كيف نشتغل؟</h2>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li><span class="num">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <h2>الأسعار</h2>
+      <p class="sub">التشخيص (20 دقيقة) مجاني. بعدها اختر اللي يناسبك.</p>
+      <div class="plans">
+        {plans.map((p) => (
+          <article class:list={['plan', { best: p.best }]}>
+            {p.best && <span class="flag">الأنسب لمتابعة المادة</span>}
+            <h3>{p.name}</h3>
+            <p class="amount" dir="ltr">${p.price}</p>
+            <p class="per"><span dir="ltr">${p.price / p.hours}</span> للساعة</p>
+            <p class="note">{p.note}</p>
+            {p.hours > 1 && <p class="save">توفّر <span dir="ltr">${p.hours * 20 - p.price}</span></p>}
+            <a href={wa(`مرحبا، مهتم بـ${p.name} ($${p.price})`)} data-lead={`plan-${p.hours}h`} target="_blank" rel="noopener">اختر</a>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Final CTA -->
-  <section class="section-gap" style="padding-bottom: 2rem;">
-    <div class="container" style="text-align: center;">
-      <h2>جاهز تبدأ؟</h2>
-      <p style="color: var(--text-secondary); margin-top: 0.75rem;">
-        كلمني دلوقتي وهنحدد موعد أول session مجانية
-      </p>
-      <div style="margin-top: 1.5rem;">
-        <a
-          href="https://wa.me/201281089983?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%B7%D8%A7%D9%84%D8%A8%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D8%B9%D9%84%D9%85"
-          class="cta-btn"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px;">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
-          ابدأ الآن — Session مجانية
-        </a>
+  <section class="block tint">
+    <div class="wrap about">
+      <div>
+        <h2>مين بيشرح لك؟</h2>
+        <p>
+          أنا <strong>Devien George</strong>، مهندس برمجيات أبني أنظمة حقيقية، ودرّست أكثر من 300 طالب.
+          أشرح لك المادة، وأوريك كيف تُستخدم في الشغل الفعلي.
+        </p>
+        <ul class="orgs" dir="ltr">
+          {['AMIT Learning', 'ITI', 'Konecta', 'StemEC', 'RiskRice', 'Senior Steps'].map((n) => <li>{n}</li>)}
+        </ul>
+      </div>
+      <div class="faq">
+        {faq.map((f, i) => (
+          <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
       </div>
     </div>
   </section>
+
+  <section class="block final">
+    <div class="wrap">
+      <h2>الاختبار ما ينتظر.</h2>
+      <p class="sub">ابدأ بـ20 دقيقة مجانية، واعرف بالضبط وش ناقصك.</p>
+      <a class="cta-btn" href={book} data-lead="final" target="_blank" rel="noopener">راسلني على WhatsApp</a>
+    </div>
+  </section>
 </LandingLayout>
+
+<style>
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+  h3 { line-height: 1.5; }
+  .block { padding: 4.5rem 0; scroll-margin-top: 1rem; }
+  .tint { background: var(--bg-secondary); }
+  .sub { color: var(--text-secondary); margin-top: 0.25rem; }
+
+  /* notebook grid behind the hero */
+  .hero {
+    padding: 3rem 0 4.5rem;
+    background:
+      radial-gradient(50% 60% at 15% 20%, color-mix(in srgb, var(--accent) 16%, transparent), transparent),
+      linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 100% 2.25rem;
+  }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.15fr 1fr; } }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+  h1 { margin-top: 0.75rem; }
+  .mark { background: linear-gradient(transparent 58%, color-mix(in srgb, #f5b83d 55%, transparent) 58% 88%, transparent 88%); padding: 0 0.15em; }
+  .lead { font-size: 1.2rem; color: var(--text-secondary); margin-top: 1.25rem; max-width: 34rem; }
+  .lead strong { color: var(--text-primary); }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 2rem; }
+  .ghost { color: var(--text-primary); font-weight: 600; text-underline-offset: 0.35em; }
+  .proof { display: flex; flex-wrap: wrap; gap: 2rem; list-style: none; margin-top: 2rem; color: var(--text-muted); font-size: 0.9rem; }
+  .proof b { font-family: 'Amiri', serif; font-size: 1.9rem; color: var(--text-primary); margin-inline-end: 0.3rem; }
+
+  .editor { position: relative; background: #101a16; color: #e7efe9; border-radius: 14px; box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.55); transform: rotate(-1.2deg); }
+  figcaption { display: flex; gap: 0.4rem; align-items: center; direction: ltr; padding: 0.7rem 1rem; border-bottom: 1px solid #23342d; }
+  figcaption span { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: #2f473d; }
+  figcaption em { margin-left: auto; font: normal 0.75rem 'JetBrains Mono', monospace; color: #8aa598; }
+  pre { padding: 1.25rem 1.25rem 2.5rem; overflow-x: auto; text-align: left; font: 0.85rem/2.1 'JetBrains Mono', monospace; }
+  code { font: inherit; }
+  pre b { color: #5fe0ad; font-weight: 500; }
+  pre i { display: block; unicode-bidi: isolate; text-align: left; padding-left: 1.2rem; font: normal 0.9rem 'IBM Plex Sans Arabic', sans-serif; line-height: 1.9; color: #ffd479; }
+  .sticky-note { position: absolute; bottom: -1.4rem; right: 1rem; background: #ffd479; color: #241c08; padding: 0.4rem 1rem; font-weight: 600; font-size: 0.9rem; transform: rotate(2.5deg); box-shadow: 0 10px 20px -10px rgb(0 0 0 / 0.5); }
+
+  .subjects, .steps { list-style: none; display: grid; gap: 1rem; margin-top: 2rem; }
+  @media (min-width: 640px) { .subjects { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 940px) { .subjects { grid-template-columns: repeat(3, 1fr); } .steps { grid-template-columns: repeat(3, 1fr); } }
+  .subjects a { display: flex; flex-direction: column; height: 100%; padding: 1.4rem; background: var(--bg-card); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 8px; color: inherit; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+  .subjects a:hover { transform: translateY(-4px); box-shadow: 0 18px 30px -20px rgb(0 0 0 / 0.4); }
+  .subjects h3, .subjects p { text-align: right; }
+  .code { align-self: flex-start; color: var(--accent); font-weight: 500; }
+  .subjects p { color: var(--text-secondary); font-size: 0.85rem; margin: 0.4rem 0 1rem; }
+  .ask { margin-top: auto; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+
+  .num { display: block; font: 700 3.5rem/1 'Amiri', serif; color: var(--accent); }
+  .steps li { border-top: 1px solid var(--border); padding-top: 1.25rem; }
+  .steps p { color: var(--text-secondary); }
+
+  .plans { display: grid; gap: 1rem; margin-top: 2.5rem; }
+  @media (min-width: 600px) { .plans { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 940px) { .plans { grid-template-columns: repeat(4, 1fr); } }
+  .plan { position: relative; display: flex; flex-direction: column; text-align: center; padding: 2rem 1.25rem 1.25rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; }
+  .plan.best { border: 2px solid var(--accent); box-shadow: 0 24px 40px -28px var(--accent); }
+  .flag { position: absolute; top: -0.85rem; inset-inline: 0; margin: auto; width: max-content; background: var(--accent); color: var(--bg-primary); font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.8rem; border-radius: 99px; }
+  .amount { font: 700 3rem/1.3 'Amiri', serif; }
+  .per { color: var(--accent); font-weight: 600; }
+  .note { color: var(--text-secondary); font-size: 0.85rem; }
+  .save { font-size: 0.85rem; color: var(--text-muted); }
+  .plan a { margin-top: auto; display: block; padding: 0.6rem; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 600; text-decoration: none; }
+  .plan .per + .note { margin-bottom: 1rem; }
+  .save { margin-bottom: 1rem; }
+  .plan a:hover, .plan.best a { background: var(--accent); color: var(--bg-primary); }
+
+  .about { display: grid; gap: 3rem; }
+  @media (min-width: 860px) { .about { grid-template-columns: 1fr 1fr; } }
+  .about > div > p { color: var(--text-secondary); margin-top: 1rem; }
+  .about strong { color: var(--text-primary); }
+  .orgs { list-style: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem; }
+  .orgs li { font-size: 0.8rem; padding: 0.2rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; color: var(--text-muted); background: var(--bg-card); }
+  details { border-bottom: 1px solid var(--border); padding: 0.9rem 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.4rem; }
+
+  .final { text-align: center; }
+  .final .cta-btn { margin-top: 1.5rem; }
+</style>
