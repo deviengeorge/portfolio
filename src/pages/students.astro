@@ -43,24 +43,19 @@ const faq = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow animate-in">لطلاب CS · IT · Software Engineering</p>
         <h1 class="animate-in delay-1">الدكتور يشرح بالإنجليزي<br /><span class="mark">وأنت تايه؟</span></h1>
-        <p class="lead animate-in delay-2">
-          أشرح لك مادة البرمجة بالعربي، <strong>وتكتب الكود بنفسك.</strong>
+        <p class="lead">
+          أشرح لطلاب CS و IT و Software Engineering مادة البرمجة بالعربي، <strong>وتكتب الكود بنفسك.</strong>
           جلسات فردية أونلاين مع Senior Software Engineer.
         </p>
-        <div class="actions animate-in delay-3">
+        <div class="actions">
           <a class="cta-btn" href={book} data-lead="hero" target="_blank" rel="noopener">احجز تشخيصك المجاني</a>
           <a class="ghost" href="#pricing">شوف الأسعار</a>
         </div>
-        <ul class="proof animate-in delay-4">
-          <li><b dir="ltr">300+</b> طالب</li>
-          <li><b dir="ltr">4+</b> سنين تدريس</li>
-          <li><b dir="ltr">$20</b> للساعة</li>
-        </ul>
+        <p class="proof"><span dir="ltr">300+</span> طالب · <span dir="ltr">4+</span> سنين تدريس · من <span dir="ltr">$17</span> للساعة</p>
       </div>
 
-      <figure class="editor animate-in delay-3" aria-label="مثال من طريقة الشرح">
+      <figure class="editor" aria-label="مثال من طريقة الشرح">
         <figcaption><span></span><span></span><span></span><em>Recursion.java</em></figcaption>
         <pre dir="ltr"><code><b>int</b> factorial(<b>int</b> n) {'{'}
   <b>if</b> (n &lt;= 1) <b>return</b> 1;
@@ -83,7 +78,7 @@ const faq = [
               <span class="mono code">{s.code}</span>
               <h3 dir="ltr">{s.name}</h3>
               <p dir="ltr">{s.topics}</p>
-              <span class="ask">اسأل عن المادة ←</span>
+              <span class="ask">اسأل عن المادة</span>
             </a>
           </li>
         ))}
@@ -149,6 +144,11 @@ const faq = [
       <a class="cta-btn" href={book} data-lead="final" target="_blank" rel="noopener">راسلني على WhatsApp</a>
     </div>
   </section>
+  <script>
+    const bar = document.querySelector<HTMLElement>('.sticky-cta');
+    const hero = document.querySelector('.hero .actions');
+    if (bar && hero) new IntersectionObserver(([e]) => { bar.hidden = e.isIntersecting; }).observe(hero);
+  </script>
 </LandingLayout>
 
 <style>
@@ -158,24 +158,19 @@ const faq = [
   .tint { background: var(--bg-secondary); }
   .sub { color: var(--text-secondary); margin-top: 0.25rem; }
 
-  /* notebook grid behind the hero */
   .hero {
     padding: 3rem 0 4.5rem;
-    background:
-      radial-gradient(50% 60% at 15% 20%, color-mix(in srgb, var(--accent) 16%, transparent), transparent),
-      linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 100% 2.25rem;
+    background: radial-gradient(50% 60% at 15% 20%, color-mix(in srgb, var(--accent) 14%, transparent), transparent);
   }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; }
   @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.15fr 1fr; } }
-  .eyebrow { color: var(--accent); font-weight: 600; font-size: 0.95rem; }
   h1 { margin-top: 0.75rem; }
   .mark { background: linear-gradient(transparent 58%, color-mix(in srgb, #f5b83d 55%, transparent) 58% 88%, transparent 88%); padding: 0 0.15em; }
   .lead { font-size: 1.2rem; color: var(--text-secondary); margin-top: 1.25rem; max-width: 34rem; }
   .lead strong { color: var(--text-primary); }
   .actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 2rem; }
   .ghost { color: var(--text-primary); font-weight: 600; text-underline-offset: 0.35em; }
-  .proof { display: flex; flex-wrap: wrap; gap: 2rem; list-style: none; margin-top: 2rem; color: var(--text-muted); font-size: 0.9rem; }
-  .proof b { font-family: 'Amiri', serif; font-size: 1.9rem; color: var(--text-primary); margin-inline-end: 0.3rem; }
+  .proof { margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.95rem; }
 
   .editor { position: relative; background: #101a16; color: #e7efe9; border-radius: 14px; box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.55); transform: rotate(-1.2deg); }
   figcaption { display: flex; gap: 0.4rem; align-items: center; direction: ltr; padding: 0.7rem 1rem; border-bottom: 1px solid #23342d; }
@@ -188,14 +183,21 @@ const faq = [
   .sticky-note { position: absolute; bottom: -1.4rem; right: 1rem; background: #ffd479; color: #241c08; padding: 0.4rem 1rem; font-weight: 600; font-size: 0.9rem; transform: rotate(2.5deg); box-shadow: 0 10px 20px -10px rgb(0 0 0 / 0.5); }
 
   .subjects, .steps { list-style: none; display: grid; gap: 1rem; margin-top: 2rem; }
-  @media (min-width: 640px) { .subjects { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 940px) { .subjects { grid-template-columns: repeat(3, 1fr); } .steps { grid-template-columns: repeat(3, 1fr); } }
-  .subjects a { display: flex; flex-direction: column; height: 100%; padding: 1.4rem; background: var(--bg-card); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 8px; color: inherit; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
-  .subjects a:hover { transform: translateY(-4px); box-shadow: 0 18px 30px -20px rgb(0 0 0 / 0.4); }
-  .subjects h3, .subjects p { text-align: right; }
-  .code { align-self: flex-start; color: var(--accent); font-weight: 500; }
-  .subjects p { color: var(--text-secondary); font-size: 0.85rem; margin: 0.4rem 0 1rem; }
-  .ask { margin-top: auto; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+  @media (min-width: 940px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .subjects { gap: 0; border-top: 2px solid var(--text-primary); }
+  .subjects a { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; align-items: center; padding: 1.1rem 0.75rem; border-bottom: 1px solid var(--border); color: inherit; text-decoration: none; transition: background-color 0.2s; }
+  .subjects a:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .subjects h3 { font-size: 1.2rem; text-align: right; }
+  .subjects p { grid-column: 1; text-align: right; color: var(--text-secondary); font-size: 0.85rem; }
+  .code { display: none; color: var(--accent); }
+  .ask { grid-column: 2; grid-row: 1 / span 2; font-size: 0.85rem; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 0.3em; }
+  @media (min-width: 760px) {
+    .subjects a { grid-template-columns: 4rem 17rem 1fr auto; }
+    .code { display: block; grid-column: 1; grid-row: 1; }
+    .subjects h3 { grid-column: 2; grid-row: 1; }
+    .subjects p { grid-column: 3; grid-row: 1; }
+    .ask { grid-column: 4; grid-row: 1; }
+  }
 
   .num { display: block; font: 700 3.5rem/1 'Amiri', serif; color: var(--accent); }
   .steps li { border-top: 1px solid var(--border); padding-top: 1.25rem; }
@@ -205,7 +207,7 @@ const faq = [
   @media (min-width: 600px) { .plans { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 940px) { .plans { grid-template-columns: repeat(4, 1fr); } }
   .plan { position: relative; display: flex; flex-direction: column; text-align: center; padding: 2rem 1.25rem 1.25rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; }
-  .plan.best { border: 2px solid var(--accent); box-shadow: 0 24px 40px -28px var(--accent); }
+  .plan.best { border: 2px solid var(--accent); }
   .flag { position: absolute; top: -0.85rem; inset-inline: 0; margin: auto; width: max-content; background: var(--accent); color: var(--bg-primary); font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.8rem; border-radius: 99px; }
   .amount { font: 700 3rem/1.3 'Amiri', serif; }
   .per { color: var(--accent); font-weight: 600; }
@@ -227,5 +229,13 @@ const faq = [
   details p { color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.4rem; }
 
   .final { text-align: center; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  h1, h2 { text-wrap: balance; }
+  ::selection { background: #ffd479; color: #241c08; }
+  pre i { animation: annotate 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards; }
+  pre i ~ i { animation-delay: 1.3s; }
+  @keyframes annotate { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  @media (prefers-reduced-motion: reduce) { pre i { animation: none; } }
   .final .cta-btn { margin-top: 1.5rem; }
+  :global(.sticky-cta[hidden]) { display: none; }
 </style>
