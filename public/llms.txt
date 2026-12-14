@@ -56,12 +56,12 @@ Available for full-stack engineering roles, contract work, and technical consult
 
 ## Pages
 
-- [CV (PDF, always the latest version)](https://deviengeorge.me/cv)
-- [ALReserve case study](https://deviengeorge.me/projects/alreserve)
-- [Regional Church System case study](https://deviengeorge.me/projects/regional-church-system)
-- [Nassaq case study](https://deviengeorge.me/projects/nassaq)
-- [Hessah System case study](https://deviengeorge.me/projects/hessah-system)
-- [Taswib case study](https://deviengeorge.me/projects/taswib)
-- [wallpick case study](https://deviengeorge.me/projects/wallpick)
-- [sshm case study](https://deviengeorge.me/projects/sshm)
-- [Building Multi-Tenant Systems with Laravel (article)](https://deviengeorge.me/blog/building-multi-tenant-systems-with-laravel)
+- [CV (PDF, always the latest version)](https://deviengeorge.me/cv/)
+- [ALReserve case study](https://deviengeorge.me/projects/alreserve/)
+- [Regional Church System case study](https://deviengeorge.me/projects/regional-church-system/)
+- [Nassaq case study](https://deviengeorge.me/projects/nassaq/)
+- [Hessah System case study](https://deviengeorge.me/projects/hessah-system/)
+- [Taswib case study](https://deviengeorge.me/projects/taswib/)
+- [wallpick case study](https://deviengeorge.me/projects/wallpick/)
+- [sshm case study](https://deviengeorge.me/projects/sshm/)
+- [Building Multi-Tenant Systems with Laravel (article)](https://deviengeorge.me/blog/building-multi-tenant-systems-with-laravel/)

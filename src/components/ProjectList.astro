@@ -51,7 +51,7 @@ const projects = [
   <div class="divide-y divide-stone-200 dark:divide-stone-800 border-t border-stone-200 dark:border-stone-800">
     {projects.map(({ title, description, tech, slug, logo }) => (
       <a
-        href={`/projects/${slug}`}
+        href={`/projects/${slug}/`}
         class="group flex flex-col md:flex-row md:items-center justify-between py-6 md:py-8 hover:pl-2 transition-all"
       >
         <img src={logo} alt={`${title} logo`} class="hidden md:block h-14 w-14 rounded-xl mr-6 shrink-0" loading="lazy" />

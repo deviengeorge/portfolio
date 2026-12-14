@@ -38,7 +38,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
   <Nav />
   <main class="max-w-3xl mx-auto px-6 py-16 md:py-24">
     <a
-      href="/blog"
+      href="/blog/"
       class="inline-flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 mb-8 transition-colors"
     >
       <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -92,7 +92,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString('en-US', {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://deviengeorge.me/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://deviengeorge.me/blog" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://deviengeorge.me/blog/" },
         { "@type": "ListItem", "position": 3, "name": post.data.title, "item": url }
       ]
     }
