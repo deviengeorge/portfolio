@@ -1,6 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import Analytics from '../components/Analytics.astro';
 // Stable CV link (LinkedIn Featured, applications). LinkedIn needs OG tags for a preview,
 // so this page carries them and forwards to the latest PDF.
 const pdf = '/cv/devien-george-cv-full-stack.pdf';
@@ -22,7 +23,8 @@ const img = new URL('/cv/cv-og.png?v=' + createHash('md5').update(readFileSync('
 <meta property="og:url" content={new URL('/cv', Astro.site).href} />
 <meta property="og:image" content={img} />
 <meta name="twitter:card" content="summary_large_image" />
-<meta http-equiv="refresh" content={`0; url=${pdf}`} />
+<meta http-equiv="refresh" content={`1; url=${pdf}`} />
+<Analytics />
 </head>
 <body><h1>Devien George — CV</h1><p><a href={pdf}>Open Devien George's CV (PDF)</a></p></body>
 </html>
