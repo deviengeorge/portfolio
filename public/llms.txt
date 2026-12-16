@@ -27,9 +27,11 @@
 
 ### ALReserve (2026–Present) — https://alreserve.com
 Live membership-based luxury accommodation booking platform for GCC travelers. TypeScript monorepo (Bun): React 19, AdonisJS 7, PostgreSQL, Redis, Meilisearch. Four hotel supply providers behind one layer, fail-open Redis caching, Revolut payments. Self-hosted on Hetzner (Coolify, Traefik, Woodpecker CI, Prometheus/Grafana). Measured 30-day uptime in November 2026: 100% website, 99.99% API.
+Architecture write-up with diagrams: https://github.com/deviengeorge/alreserve-architecture
 
 ### Regional Church System (2023–Present)
 Multi-tenant Arabic RTL church management platform serving 24 churches with 1,000+ users. Built with Laravel, FilamentPHP, Livewire, MySQL, Meilisearch, and Docker.
+Architecture write-up with diagrams (tenancy, hosting, testing): https://github.com/deviengeorge/church-platform-architecture
 
 ### Nassaq / نسق (2025–2026)
 Graduation project (rated Excellent): exam-timetabling desktop app for a university exam office. Cut final-exam scheduling from about 4 weeks of manual work to under 3 minutes. Python, OR-Tools CP-SAT, FastAPI, React, Tauri.

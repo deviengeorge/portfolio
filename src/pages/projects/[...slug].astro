@@ -57,10 +57,11 @@ const product = project.data.liveUrl ?? project.data.githubUrl;
       </div>
 
       <p class="text-sm text-stone-500 dark:text-stone-400 mt-4">Role: {project.data.role}</p>
-      {(project.data.liveUrl || project.data.githubUrl) && (
+      {(project.data.liveUrl || project.data.githubUrl || project.data.writeupUrl) && (
         <p class="text-sm mt-3 flex flex-wrap gap-5">
           {project.data.liveUrl && <a href={project.data.liveUrl} target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accent-light hover:underline">Live site ↗</a>}
           {project.data.githubUrl && <a href={project.data.githubUrl} target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accent-light hover:underline">Source on GitHub ↗</a>}
+          {project.data.writeupUrl && <a href={project.data.writeupUrl} target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accent-light hover:underline">Architecture write-up ↗</a>}
         </p>
       )}
     </header>

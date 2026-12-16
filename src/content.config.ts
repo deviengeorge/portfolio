@@ -13,6 +13,7 @@ const projects = defineCollection({
     logo: z.string().optional(),
     liveUrl: z.string().optional(),
     githubUrl: z.string().optional(),
+    writeupUrl: z.string().optional(), // public architecture write-up repo
     featured: z.boolean().default(false),
     order: z.number().default(0),
     ogHook: z.string().optional(), // headline on the OG image (the win, not the description)
